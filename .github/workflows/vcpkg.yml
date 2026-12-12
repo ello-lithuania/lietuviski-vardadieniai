@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: cmake -S c -B build && cmake --build build --config Release && cmake --install build --config Release --prefix inst
   port:
-    if: hashFiles('vcpkg-port/vardadieniai/portfile.cmake') != ''
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[port]')
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]

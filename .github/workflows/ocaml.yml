@@ -1,6 +1,7 @@
 name: OCaml
 on:
   push:
+    branches: ["**"]
     paths: ["ocaml/**", ".github/workflows/ocaml.yml"]
     tags: ["ocaml-v*"]
   workflow_dispatch:
