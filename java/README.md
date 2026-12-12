@@ -4,7 +4,7 @@ Lithuanian name day calendar for Java 11+: names by date, dates by name and toda
 
 ```xml
 <dependency>
-  <groupId>lt.dovanasuvardu</groupId>
+  <groupId>io.github.ello-lithuania</groupId>
   <artifactId>vardadieniai</artifactId>
   <version>1.0.0</version>
 </dependency>
