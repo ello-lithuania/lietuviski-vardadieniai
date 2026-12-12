@@ -61,6 +61,7 @@ Kalendorius su sveikinimais žmonėms – [dovanasuvardu.lt/vardadieniai](https:
 | C / ESP-IDF | `c/` | ESP Component Registry `ello-lithuania/vardadieniai` |
 | Node-RED | `node-red/` | `@ellolt/node-red-contrib-vardadieniai` |
 | Chef | `chef/vardadieniai` | Chef Supermarket `vardadieniai` |
+| Go | `go/` | [pkg.go.dev](https://pkg.go.dev/github.com/ello-lithuania/lietuviski-vardadieniai/go) `go get github.com/ello-lithuania/lietuviski-vardadieniai/go` |
 
 Visur tie patys duomenys ir tas pats šaltinis – [dovanasuvardu.lt/vardadieniai](https://dovanasuvardu.lt/vardadieniai/).
 
