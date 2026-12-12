@@ -5,10 +5,10 @@ Lithuanian name days (vardadieniai): the names celebrated on every day of the ye
 ## Install
 
 ```
-npm install node-red-contrib-vardadieniai
+npm install @ellolt/node-red-contrib-vardadieniai
 ```
 
-or Menu → Manage palette → Install → `node-red-contrib-vardadieniai`.
+or Menu → Manage palette → Install → `@ellolt/node-red-contrib-vardadieniai`.
 
 ## Usage
 

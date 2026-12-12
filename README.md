@@ -59,7 +59,7 @@ Kalendorius su sveikinimais žmonėms – [dovanasuvardu.lt/vardadieniai](https:
 | Haxe | `haxe/` | `haxelib install vardadieniai` |
 | Swift | `swift/`, `Package.swift` | CocoaPods `Vardadieniai`, SwiftPM |
 | C / ESP-IDF | `c/` | ESP Component Registry `ello-lithuania/vardadieniai` |
-| Node-RED | `node-red/` | `node-red-contrib-vardadieniai` |
+| Node-RED | `node-red/` | `@ellolt/node-red-contrib-vardadieniai` |
 | Chef | `chef/vardadieniai` | Chef Supermarket `vardadieniai` |
 
 Visur tie patys duomenys ir tas pats šaltinis – [dovanasuvardu.lt/vardadieniai](https://dovanasuvardu.lt/vardadieniai/).

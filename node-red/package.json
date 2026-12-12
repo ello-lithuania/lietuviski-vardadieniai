@@ -1,5 +1,5 @@
 {
-  "name": "node-red-contrib-vardadieniai",
+  "name": "@ellolt/node-red-contrib-vardadieniai",
   "version": "1.2.0",
   "description": "Node-RED node with Lithuanian name days (vardadieniai): names for a date, or the days of a name",
   "main": "vardadieniai.js",

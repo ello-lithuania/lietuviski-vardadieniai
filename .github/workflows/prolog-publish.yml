@@ -1,0 +1,20 @@
+name: SWI-Prolog pack
+# Registers pack.pl (name vardadieniai) with the SWI-Prolog pack server from git, because the
+# GitHub archive is named after the repository, not after the pack. Runs when this file changes.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/prolog-publish.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    container: swipl:latest
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq git >/dev/null
+      - name: Register the release with the SWI-Prolog pack server
+        run: >
+          swipl -g "pack_publish('https://github.com/${{ github.repository }}.git', [interactive(false), branch('V1.2.0')])"
+          -t halt
