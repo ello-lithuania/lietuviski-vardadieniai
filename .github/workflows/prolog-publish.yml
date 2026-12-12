@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     container: swipl:latest
     steps:
-      - run: apt-get update -qq && apt-get install -y -qq git >/dev/null
+      - run: sleep 90  # wait for GitHub Pages to deploy dist/vardadieniai-1.2.0.zip
       - name: Register the release with the SWI-Prolog pack server
         run: >
-          swipl -g "pack_publish('https://github.com/${{ github.repository }}.git', [interactive(false), branch('V1.2.0')])"
+          swipl -g "pack_publish('https://ello-lithuania.github.io/lietuviski-vardadieniai/dist/vardadieniai-1.2.0.zip', [interactive(false)])"
           -t halt

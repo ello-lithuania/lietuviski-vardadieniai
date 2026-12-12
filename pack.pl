@@ -4,4 +4,4 @@ title('Lithuanian name days (vardadieniai): the names celebrated on every day of
 keywords([lithuania, lithuanian, 'name days', vardadieniai, calendar, names]).
 author('Dovanos su vardu', 'https://dovanasuvardu.lt/').
 home('https://dovanasuvardu.lt/vardadieniai/').
-download('https://github.com/ello-lithuania/lietuviski-vardadieniai/archive/V*.zip').
+download('https://ello-lithuania.github.io/lietuviski-vardadieniai/dist/vardadieniai-*.zip').
