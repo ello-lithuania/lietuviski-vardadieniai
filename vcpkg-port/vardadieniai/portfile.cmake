@@ -4,7 +4,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO ello-lithuania/lietuviski-vardadieniai
     REF "c-v${VERSION}"
-    SHA512 @SHA512@
+    SHA512 1416911350fee4d33812ccbb99c5bf3f1778b90bf13f19b1922c1a35d47eccb78f6f8f649793b879cae6129ce535bb22273282a9aab68725b4071eb26e13c590
     HEAD_REF main
 )
 
