@@ -1,0 +1,3 @@
+(library
+ (name vardadieniai)
+ (public_name vardadieniai))

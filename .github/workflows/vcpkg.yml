@@ -1,0 +1,33 @@
+name: vcpkg port
+on:
+  push:
+    paths: ["c/**", "vcpkg-port/**", ".github/workflows/vcpkg.yml"]
+  workflow_dispatch:
+jobs:
+  cmake:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S c -B build && cmake --build build --config Release && cmake --install build --config Release --prefix inst
+  port:
+    if: hashFiles('vcpkg-port/vardadieniai/portfile.cmake') != ''
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: microsoft/vcpkg
+          path: vcpkg
+      - name: Install the port from the overlay
+        shell: bash
+        run: |
+          cd vcpkg
+          if [ "$RUNNER_OS" = Windows ]; then ./bootstrap-vcpkg.bat -disableMetrics; else ./bootstrap-vcpkg.sh -disableMetrics; fi
+          ./vcpkg install vardadieniai --overlay-ports="$GITHUB_WORKSPACE/vcpkg-port" --debug | tail -40
+          ./vcpkg install vardadieniai --overlay-ports="$GITHUB_WORKSPACE/vcpkg-port"

@@ -1,0 +1,38 @@
+name: OCaml
+on:
+  push:
+    paths: ["ocaml/**", ".github/workflows/ocaml.yml"]
+    tags: ["ocaml-v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ocaml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.2"
+      - run: opam install . --deps-only --with-test --with-doc -y
+      - run: opam exec -- dune build @install @runtest
+      - run: opam install odoc -y && opam exec -- dune build @doc
+      - run: opam lint vardadieniai.opam
+  release:
+    if: startsWith(github.ref, 'refs/tags/ocaml-v')
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Source archive of the ocaml/ directory
+        run: |
+          V="${GITHUB_REF_NAME#ocaml-v}"
+          git archive --format=tar --prefix="vardadieniai-$V/" "$GITHUB_REF_NAME:ocaml" | gzip -n > "vardadieniai-$V.tar.gz"
+          sha256sum "vardadieniai-$V.tar.gz"; sha512sum "vardadieniai-$V.tar.gz"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: vardadieniai-*.tar.gz
+          name: OCaml ${{ github.ref_name }}

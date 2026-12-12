@@ -62,6 +62,8 @@ Kalendorius su sveikinimais žmonėms – [dovanasuvardu.lt/vardadieniai](https:
 | Node-RED | `node-red/` | `@ellolt/node-red-contrib-vardadieniai` |
 | Chef | `chef/vardadieniai` | Chef Supermarket `vardadieniai` |
 | Java | `java/` | Maven Central `io.github.ello-lithuania:vardadieniai` |
+| OCaml | `ocaml/` | `opam install vardadieniai` |
+| C / vcpkg | `c/`, `vcpkg-port/` | `vcpkg install vardadieniai` |
 | Go | `go/` | [pkg.go.dev](https://pkg.go.dev/github.com/ello-lithuania/lietuviski-vardadieniai/go) `go get github.com/ello-lithuania/lietuviski-vardadieniai/go` |
 
 Visur tie patys duomenys ir tas pats šaltinis – [dovanasuvardu.lt/vardadieniai](https://dovanasuvardu.lt/vardadieniai/).
