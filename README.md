@@ -49,6 +49,21 @@ naujagimiu-vardai --top 10    # populiariausi 2024 m. vardai
 
 Kalendorius su sveikinimais žmonėms – [dovanasuvardu.lt/vardadieniai](https://dovanasuvardu.lt/vardadieniai/).
 
+### Kitos kalbos (1.2.0)
+
+| Kalba | Aplankas | Registras |
+|---|---|---|
+| SWI-Prolog | `prolog/`, `pack.pl` | `pack_install(vardadieniai)` |
+| R | `r/vardadieniai` | [ello-lithuania.r-universe.dev](https://ello-lithuania.r-universe.dev/vardadieniai) |
+| Clojure | `clojure/` | Clojars `net.clojars.ellolt/vardadieniai` |
+| Haxe | `haxe/` | `haxelib install vardadieniai` |
+| Swift | `swift/`, `Package.swift` | CocoaPods `Vardadieniai`, SwiftPM |
+| C / ESP-IDF | `c/` | ESP Component Registry `ello-lithuania/vardadieniai` |
+| Node-RED | `node-red/` | `node-red-contrib-vardadieniai` |
+| Chef | `chef/vardadieniai` | Chef Supermarket `vardadieniai` |
+
+Visur tie patys duomenys ir tas pats šaltinis – [dovanasuvardu.lt/vardadieniai](https://dovanasuvardu.lt/vardadieniai/).
+
 ## Šaltiniai
 
 Pagrindinis šaltinis – lietuviškoji Vikipedija (dienų straipsnių skyrius „Vardadieniai“, 2026-10-30), sutikrinta su day.lt ir tv3.lt kalendoriais. Dėl retų vardų kalendoriai kartais skiriasi – laikomasi Vikipedijos sąrašo.

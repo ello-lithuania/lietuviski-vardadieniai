@@ -1,0 +1,19 @@
+{
+	"name": "vardadieniai",
+	"url": "https://dovanasuvardu.lt/vardadieniai/",
+	"license": "MIT",
+	"tags": [
+		"lithuania",
+		"calendar",
+		"names",
+		"cross"
+	],
+	"description": "Lithuanian name days (vardadieniai): the names celebrated on every day of the year, 366 days, 2 381 first names. No dependencies.",
+	"version": "1.2.0",
+	"classPath": "src/",
+	"releasenote": "First version.",
+	"contributors": [
+		"ellolt"
+	],
+	"dependencies": {}
+}

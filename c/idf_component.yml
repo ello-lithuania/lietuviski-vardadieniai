@@ -1,0 +1,17 @@
+version: "1.2.0"
+description: Lithuanian name days (vardadieniai) - names celebrated on every day of the year. Plain C99, no allocations, no dependencies.
+url: https://dovanasuvardu.lt/vardadieniai/
+repository: https://github.com/ello-lithuania/lietuviski-vardadieniai.git
+repository_info:
+  path: c
+issues: https://github.com/ello-lithuania/lietuviski-vardadieniai/issues
+license: MIT
+tags:
+  - lithuania
+  - calendar
+  - names
+dependencies:
+  idf: ">=4.1"
+files:
+  exclude:
+    - "test/**/*"

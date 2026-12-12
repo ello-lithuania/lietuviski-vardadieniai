@@ -1,0 +1,28 @@
+<script type="text/javascript">
+  RED.nodes.registerType("vardadieniai", {
+    category: "function",
+    color: "#E2D96E",
+    defaults: { name: { value: "" } },
+    inputs: 1,
+    outputs: 1,
+    icon: "font-awesome/fa-calendar",
+    label: function () { return this.name || "vardadieniai"; }
+  });
+</script>
+
+<script type="text/html" data-template-name="vardadieniai">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="Name">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="vardadieniai">
+  <p>Lithuanian name days (vardadieniai).</p>
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">Date | string | number</span></dt>
+    <dd>a date (empty for today) - outputs the names celebrated that day; a first name - outputs the days ("MM-DD") of that name.</dd>
+  </dl>
+  <p>Data: <a href="https://dovanasuvardu.lt/vardadieniai/">Lietuvos vardadienių kalendorius</a> (CC BY-SA 4.0).</p>
+</script>

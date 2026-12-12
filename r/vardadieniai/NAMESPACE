@@ -1,0 +1,5 @@
+export(name_days)
+export(names_on)
+export(names_on_date)
+export(days_for)
+importFrom(utils, read.csv)

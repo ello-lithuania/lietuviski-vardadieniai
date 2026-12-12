@@ -1,0 +1,44 @@
+{
+  "name": "node-red-contrib-vardadieniai",
+  "version": "1.2.0",
+  "description": "Node-RED node with Lithuanian name days (vardadieniai): names for a date, or the days of a name",
+  "main": "vardadieniai.js",
+  "files": [
+    "vardadieniai.js",
+    "vardadieniai.html",
+    "vardadieniai.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": {
+      "vardadieniai": "vardadieniai.js"
+    }
+  },
+  "keywords": [
+    "node-red",
+    "lithuania",
+    "lithuanian",
+    "name-days",
+    "vardadieniai",
+    "calendar"
+  ],
+  "homepage": "https://dovanasuvardu.lt/vardadieniai/",
+  "author": {
+    "name": "Dovanos su vardu",
+    "url": "https://dovanasuvardu.lt/"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ello-lithuania/lietuviski-vardadieniai.git",
+    "directory": "node-red"
+  },
+  "bugs": {
+    "url": "https://github.com/ello-lithuania/lietuviski-vardadieniai/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

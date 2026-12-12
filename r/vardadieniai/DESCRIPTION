@@ -1,0 +1,15 @@
+Package: vardadieniai
+Type: Package
+Title: Lithuanian Name Days
+Version: 1.2.0
+Authors@R: person("Dovanos su vardu", email = "labas@dovanasuvardu.lt", role = c("aut", "cre", "cph"))
+Description: Lithuanian name day calendar ('vardadieniai'): the first names
+    celebrated on every day of the year (366 days including 29 February,
+    2381 names), lookups by date and by name. Data from
+    <https://dovanasuvardu.lt/vardadieniai/>.
+License: MIT + file LICENSE
+URL: https://dovanasuvardu.lt/vardadieniai/, https://github.com/ello-lithuania/lietuviski-vardadieniai
+BugReports: https://github.com/ello-lithuania/lietuviski-vardadieniai/issues
+Encoding: UTF-8
+Language: en-US
+Imports: utils
