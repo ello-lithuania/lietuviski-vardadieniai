@@ -1,0 +1,32 @@
+name: Typst package test
+# Compiles a test document against the Typst package ruta-vardadieniai (branch of ello-lithuania/packages).
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/typst.yml"]
+  workflow_dispatch:
+jobs:
+  typst:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ello-lithuania/packages
+          ref: ruta-vardadieniai-1.0.0
+          sparse-checkout: packages/preview/ruta-vardadieniai
+          path: tp
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.13.1"
+      - name: Compile a test document
+        working-directory: tp/packages/preview/ruta-vardadieniai/1.0.0
+        run: |
+          cat > test.typ <<'TYP'
+          #import "lib.typ": names-on, names-on-date, days-for, names-text, calendar
+          #assert(calendar.len() == 366)
+          #assert(names-on(3, 4).len() > 0)
+          #assert("03-04" in days-for("Kazimieras"))
+          #assert(names-on-date().len() > 0)
+          Kovo 4 d.: #names-text(3, 4)
+          TYP
+          typst compile test.typ test.pdf && ls -l test.pdf
