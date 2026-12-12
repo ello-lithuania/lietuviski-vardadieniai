@@ -1,0 +1,32 @@
+name: LaTeX package (CTAN)
+# Builds vardadieniai-doc.pdf and commits the CTAN upload archive dist/vardadieniai-ctan.zip.
+on:
+  push:
+    branches: [main]
+    paths: ["latex/vardadieniai/*.sty", "latex/vardadieniai/*.tex", "latex/vardadieniai/README.md", ".github/workflows/latex.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: latex/vardadieniai
+          root_file: vardadieniai-doc.tex
+      - name: CTAN archive
+        run: |
+          mkdir -p dist
+          cd latex
+          rm -f vardadieniai/*.aux vardadieniai/*.log vardadieniai/*.out vardadieniai/*.fls vardadieniai/*.fdb_latexmk
+          zip -r ../dist/vardadieniai-ctan.zip vardadieniai
+          unzip -l ../dist/vardadieniai-ctan.zip
+      - name: Commit the archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/vardadieniai-ctan.zip latex/vardadieniai/vardadieniai-doc.pdf
+          git commit -m "CTAN archive and documentation PDF [skip ci]" || exit 0
+          git push

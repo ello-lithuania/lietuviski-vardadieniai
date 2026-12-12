@@ -1,0 +1,382 @@
+%% vardadieniai.sty - Lithuanian name days (vardadieniai) for LaTeX.
+%% Code: MIT. Data: CC BY-SA 4.0, Dovanos su vardu - https://dovanasuvardu.lt/vardadieniai/
+\NeedsTeXFormat{LaTeX2e}[2018/04/01]
+\ProvidesPackage{vardadieniai}[2026/12/12 v1.0.0 Lithuanian name days]
+
+% \vardadieniai{<month>}{<day>} - the names celebrated on that day (comma separated)
+\newcommand*\vardadieniai[2]{%
+  \ifcsname vd@\two@digits{#1}-\two@digits{#2}\endcsname
+    \csname vd@\two@digits{#1}-\two@digits{#2}\endcsname
+  \fi}
+% \vardadieniaisiandien - the names celebrated on the day of compilation (\today)
+\newcommand*\vardadieniaisiandien{\vardadieniai{\month}{\day}}
+% \vardadieniaidiena{<MM-DD>} - the same with a key like 03-04
+\newcommand*\vardadieniaidiena[1]{\ifcsname vd@#1\endcsname\csname vd@#1\endcsname\fi}
+
+\@namedef{vd@01-01}{Arvaidas, Arvaidė, Eufrozija, Eufrozina, Mečislovas, Mečys, Arvaida, Arvaldas, Arvaldė, Arvė, Mečius}
+\@namedef{vd@01-02}{Bazilijus, Fulgentas, Gailutė, Mažvydas, Stefanija, Grigalius, Bazilė, Gailius, Izidorius, Mažvydė}
+\@namedef{vd@01-03}{Genovaitė, Vida, Viltautas, Vyda, Vidas, Gaudrimas, Gordijus, Kangeda, Kangedas, Kongailas, Kongailė, Vidgailas, Vidgailė, Vidginas, Vidginė, Vydas}
+\@namedef{vd@01-04}{Andželika, Anželika, Arimantas, Arimantė, Benediktas, Titas, Arys, Armantas, Arminas, Arminė, Benas, Armantė, Armina, Arminta, Armintas, Benedikta, Benė, Malvina}
+\@namedef{vd@01-05}{Gaudentas, Simas, Simonas, Telesforas, Vytautas, Vytautė, Gaudenta, Bytautas, Edvardas, Emilijonas, Tolminė}
+\@namedef{vd@01-06}{Arūnas, Arūnė, Baltazaras, Kasparas, Melchioras, Merkelis, Aras}
+\@namedef{vd@01-07}{Liucijus, Rūtenis, Jaugeda, Jaugedas, Julius, Raimundas, Raudvilė, Valentinas, Jaugėla, Jaugėlė, Jaugilė, Jaugys, Liucidas, Liucilė, Liucina, Liucius, Raudvydė}
+\@namedef{vd@01-08}{Apolinaras, Gintė, Vilintas, Severinas, Teofilė, Teofilis, Teofilius, Vilinta, Eivada, Eivadas, Eivarda, Eivardas, Medvaišas, Nemira, Vilintė}
+\@namedef{vd@01-09}{Algis, Gabija, Marcijona, Bazilė, Julijonas, Kergailė, Vaigalis}
+\@namedef{vd@01-10}{Agatonas, Ginvilas, Ginvilė, Vilhelmas, Vilius, Elma, Eima, Gintvilas, Gintvilė, Javinė, Jorigis, Kolumbas, Palemonas, Vyda, Vydas, Vydautas, Vydautė}
+\@namedef{vd@01-11}{Audrius, Marcijonas, Palemonas, Vilnė, Girstis, Marcijona, Narutis, Stefanija, Audrys}
+\@namedef{vd@01-12}{Cezarija, Ernestas, Lingailė, Vaigedas, Arkadijus, Cezara, Cezarė, Cezarijus, Cezaris, Vaigeda, Cezaras, Eigailas, Eigailė, Lijana, Lingailis, Vaigedė}
+\@namedef{vd@01-13}{Dargaudas, Gilvydė, Iveta, Raimonda, Vera, Veronika, Dargauda, Hiliaras, Dargenė, Dargenis, Dargė, Dargilas, Iva, Ivas, Vidmantas}
+\@namedef{vd@01-14}{Auksė, Feliksas, Hilarijus, Laimis, Lilija, Teodozijus, Auksys, Auksius, Auksuolė, Dailius, Laimonas, Lelija}
+\@namedef{vd@01-15}{Meda, Paulius, Skirgaila, Snieguolė, Mauras, Povilas, Sniega, Sniegė, Ida}
+\@namedef{vd@01-16}{Marcelis, Norgailas, Norgailė, Leikantas, Leimantas, Leimantė, Marcelė, Marcė, Honoratas, Jovaras, Marcelijus, Marcelina, Marcelinas, Marcijonas, Marcys, Marčius, Norgeda, Norgedas, Norgėlė, Norgilas, Utenis}
+\@namedef{vd@01-17}{Dovainis, Leonilė, Vilda, Antanas, Dovainas, Dovainė, Dovas, Dovė, Kalnė, Beatričė, Daujotas, Kalnius, Merūnas, Tariotas, Tariotė}
+\@namedef{vd@01-18}{Gedgaudas, Jogailė, Jolita, Liberta, Priscilė, Radys, Leonardas, Liuberta, Liubertas, Radmantas, Radmantė, Radmina, Radminas}
+\@namedef{vd@01-19}{Gedvilė, Kanutas, Marijus, Marius, Morta, Raivedys, Marina, Henrikas, Kleopatra, Kunotas}
+\@namedef{vd@01-20}{Daugvydas, Fabijonas, Nomeda, Daugvyda, Fabija, Fabijus, Gintvainas, Sebastijona, Sebastijonas, Giedrius, Gintvainė, Gintvilas, Gintvilė, Henrikas, Liaubaras, Nomedas, Skaistė, Skaistis}
+\@namedef{vd@01-21}{Agnietė, Galiginas, Garsė, Inesa, Ineta, Augas, Galigina, Ina, Ineza, Agnė, Augė, Augis, Augius, Augūnas, Augūnė, Galgintas, Galiginta, Galigintas, Inezė}
+\@namedef{vd@01-22}{Anastazas, Aušrius, Skaistė, Vincas, Vincentas, Anastazija, Asta, Džiugas, Gaudentas, Nastas, Astijus, Audrius, Audrys, Aušrys, Nastazija, Nastė, Nastys, Vincenta, Vincentina, Vincė}
+\@namedef{vd@01-23}{Gailigedas, Gunda, Raimundas, Armandas, Gailigedė, Gailimantas, Gailimantė, Gailimina, Gailiminas, Algimantas, Gundas, Gundė, Ildefonsas, Ramojus}
+\@namedef{vd@01-24}{Artūras, Felicija, Gaivilė, Milena, Vilgaudas, Bukanta, Bukantas, Gaivilas, Pranciškus, Guntilda, Lėta, Mažvydas, Šarūnas, Timotiejus, Vigaudas}
+\@namedef{vd@01-25}{Povilas, Viltenis, Žiedė, Paulius, Viltenė, Viltė, Viltys, Jaunutis, Jomantas}
+\@namedef{vd@01-26}{Eigilė, Justas, Paulė, Rimantas, Timotiejus, Frėja, Frėjus, Rimas, Titas, Dangis, Daugis, Edvilė, Eigintė, Justė, Justina, Justinas, Rima}
+\@namedef{vd@01-27}{Ilona, Jogundas, Jogundė, Natalis, Anelė, Angelė, Aventinas, Jogunda, Jogvilas, Jogvilė, Mainotas, Mainotė, Vytenis}
+\@namedef{vd@01-28}{Gedautas, Leonidas, Manfredas, Nijolė, Leonida, Leonidė, Sambangas, Sambartas, Tomas, Karlas, Karolė, Liaudginas, Sambartė}
+\@namedef{vd@01-29}{Aivaras, Girkantas, Valerijus, Žibutė, Gilda, Gildas, Gintas, Nygailas, Ginkantas, Nygailė, Nykanta, Nykantas, Valerijonas, Žiba, Žibuolė}
+\@namedef{vd@01-30}{Banguolė, Hiacinta, Ipolitas, Jacinta, Liuda, Liudvika, Martė, Milgaudas, Martyna, Algina, Banga, Bangas, Bangius, Bangys, Banguolis, Milgauda, Milgaudė, Milius, Sabina}
+\@namedef{vd@01-31}{Budvilė, Luiza, Marcelė, Skirmantas, Budvilas, Budvyda, Budvydas, Budvydė, Liudvika, Skirmantė, Astra, Astrida, Judra, Judrė, Liuda, Luizė, Skirma, Skirmis}
+\@namedef{vd@02-01}{Brigita, Eidvilė, Gytautas, Ignotas, Gita, Jovaida, Pijonijus, Edvilė, Jovaidas, Jovaidė, Jovainas, Jovainė, Sigibertas, Vasarė, Vasaris}
+\@namedef{vd@02-02}{Orinta, Rytys, Valdas, Valdemaras, Valdonė, Vandenė, Kandida, Kandidas, Oreta, Oretas, Orintas, Rytis, Valdimantas, Voldemaras}
+\@namedef{vd@02-03}{Asta, Blažiejus, Blažys, Oskaras, Radvilas, Radvilė, Radvas, Radvė, Radvina, Radvinas, Remigijus, Tolbaudas, Toldravas, Toliotas, Toliotė}
+\@namedef{vd@02-04}{Andriejus, Andrius, Arvilė, Joana, Vidmantas, Barkus, Vydmantas, Minija}
+\@namedef{vd@02-05}{Agata, Agota, Birutė, Gaudvinas, Aga, Agatas, Agatė, Gaudvina, Birenė, Birenis, Birutis, Birvyda, Birvydas, Gaudvilas, Gaudvilė, Ilona}
+\@namedef{vd@02-06}{Alkis, Darata, Oksana, Titas, Urtė, Živilė, Žyvilė, Dorotas, Dorotėja, Dorotėjas, Paulius, Povilas, Rona, Roneta, Alkanta, Alkantas, Alkantė, Alkmena, Alkmenas, Alkmenė, Dora, Doras, Dorė, Dorys, Dorotė, Tušė, Tužė}
+\@namedef{vd@02-07}{Jomantė, Ričardas, Romualdas, Vilgirdas, Jomantas, Romualda, Vildaugas, Vilgaudas, Vilgirdė, Augutė, Augutis, Jomilas, Jomilė, Ramutis, Romas, Romulas, Romulė, Vilgauda, Vilgirda}
+\@namedef{vd@02-08}{Daugvilė, Dromantas, Honorata, Saliamonas, Salys, Aldona, Daugvilas, Daugvina, Jeronimas, Daugvinas, Daugvinė, Honoratas}
+\@namedef{vd@02-09}{Algė, Apolonija, Erika, Erikas, Dovilė, Joviltas, Marijus, Polė, Nikiforas, Odeta}
+\@namedef{vd@02-10}{Elvyra, Gabrielius, Girvydas, Skolė, Vydgailė, Gabrielė, Scholastika, Skolastika, Aušra, Eiva, Elvyras, Girvilas, Girvilė, Girvyda}
+\@namedef{vd@02-11}{Adolfas, Algirdas, Algirdė, Liucijus, Teodora, Algenė, Algirda, Evelina, Algenis, Aumantas, Aumantė, Dovilė, Kertautas, Kertautė, Kervainas, Kervydas}
+\@namedef{vd@02-12}{Benediktas, Deimantas, Deimantė, Eulalija, Mantminas, Deimilas, Deimilė, Reginaldas, Aleksiejus, Elmis, Eulalė, Mantas, Mantmina, Rainoldas, Renalda, Renaldas}
+\@namedef{vd@02-13}{Algaudas, Benignas, Kotryna, Ugnė, Algauda, Benigna, Eisra, Loreta, Putaviras, Putviras, Ugnius}
+\@namedef{vd@02-14}{Kirilas, Lijana, Liliana, Saulė, Saulius, Valentinas, Valius, Vilmantas, Gustautas, Gustautė, Gutautas, Gutautė, Lilė, Valentas, Valentina}
+\@namedef{vd@02-15}{Girdenė, Girdenis, Jovita, Jurgina, Jurgita, Vytis, Faustinas, Jordanas, Zygfridas, Girdas, Girdys, Girdmantas, Girdmantė, Girdutė, Girdutis, Jotautas, Jotautė, Jotys, Jovitas}
+\@namedef{vd@02-16}{Julijona, Julijonas, Tautvydė, Ulė, Ulijona, Laimutė, Tautvydas}
+\@namedef{vd@02-17}{Donata, Donatas, Vaišvilas, Viltė, Aleksas, Dona, Donalda, Donaldas, Flavijus, Selma, Vaišvila, Viltrūda}
+\@namedef{vd@02-18}{Bernadeta, Gendrė, Lengvenis, Simeonas, Simas, Kamilė, Karigaila, Simonas}
+\@namedef{vd@02-19}{Konradas, Nida, Šarūnas, Zuzana, Butmantas, Butmantė, Butmina, Butminė, Butminta, Butmintas, Butmintė}
+\@namedef{vd@02-20}{Aidas, Eitvydė, Leonas, Visgintas, Aida, Eitvydas, Aidis, Eitenė, Eitenis, Eitmina, Eitminas, Eitvyda, Leona, Leonė, Leontina, Leva, Levas, Žemyna}
+\@namedef{vd@02-21}{Eleonora, Feliksas, Kęstutis, Žemyna, Kęstas, Kęsvilas, Leonora, Lionė, Nora}
+\@namedef{vd@02-22}{Darvydas, Elvinas, Gintautė, Margarita, Darvainas, Darvyda, Darginas, Darginė, Darvilas, Darvilė, Darvydė, Elvas, Elvys}
+\@namedef{vd@02-23}{Butvilė, Gantautas, Roma, Romana, Severinas, Gantautė, Haroldas}
+\@namedef{vd@02-24}{Gedmantas, Goda, Matas, Motiejus, Demetrija, Livija}
+\@namedef{vd@02-25}{Margiris, Rasa, Regimantas, Viktoras, Rasuolė}
+\@namedef{vd@02-26}{Aleksandras, Aurimė, Izabelė, Jogintas, Sandra, Aleksandra, Alė, Alius, Aleksas}
+\@namedef{vd@02-27}{Gabrielius, Ginvilas, Livija, Mandravas, Skirmantė, Fortunatas, Fortūnata, Mandravė, Fortunatė, Gabija, Gabrielė, Leandras}
+\@namedef{vd@02-28}{Romanas, Romas, Vilgardas, Žygimantė, Draudvilas, Draudvilė, Osvaldas, Ramona, Ramonas, Roma, Romana, Valdas, Vilgarda, Vilgardė}
+\@namedef{vd@02-29}{Gustis, Tolvaldas}
+\@namedef{vd@03-01}{Albinas, Antanė, Antanina, Rusnė, Tulgaudas, Alba, Albas, Albina, Deividas, Eudora, Lieda}
+\@namedef{vd@03-02}{Dautara, Eitautas, Elena, Marcelinas, Simplicijus, Eitara, Eitaras, Eitarė, Eitas, Eitautė, Eitys, Helė, Helianta, Kovas}
+\@namedef{vd@03-03}{Kunigunda, Nonita, Tulė, Uosis, Gunda, Nona, Tulgauda, Daukantas, Tulgaudas, Tulkanta, Tulkantas, Tulmina, Tulminas, Tulvirda, Tulvirdas, Tulvirdė}
+\@namedef{vd@03-04}{Daina, Daugvydas, Kazimieras, Vaclava, Daugvarda, Daugvardas, Kazė, Kazys, Vacė, Daugvyda, Girmantė, Kazimiera}
+\@namedef{vd@03-05}{Aurora, Austra, Giedrė, Klemensas, Virgilijus, Vydotas, Liucijus, Olivija, Giedra, Giedrius, Girmantas}
+\@namedef{vd@03-06}{Gerasimas, Norvilas, Raminta, Rožė, Rozina}
+\@namedef{vd@03-07}{Felicita, Galmantė, Rimtautas, Tomas, Adriana, Adrianas, Adrija, Adrijus, Geitautas, Geitautė, Geivyda, Geivydas, Laima, Galmantas, Milbartas, Milbartė, Rimtas, Rimtautė}
+\@namedef{vd@03-08}{Beata, Gaudvilė, Vydminas, Ašvilas, Ašvilė, Ašvyda, Ašvydas, Aušvyda, Aušvydas, Aušvydė, Laima, Vydmina, Vydminė}
+\@namedef{vd@03-09}{Dominykas, Pranciška, Pranė, Visgailė, Žygintas, Domas, Klausgailas, Klausgailė, Klausilas, Dominyka, Klausilė, Klausutė, Klausutis, Klausvyda, Klausvydas, Žyginta, Žygintė}
+\@namedef{vd@03-10}{Butgailė, Emilis, Geraldas, Naubartas, Silvija, Medūnė, Mintautas, Mintautė, Naumantas}
+\@namedef{vd@03-11}{Gedimtas, Konstantinas, Kostas, Vijolė, Gediminas, Konstancija, Konstantas, Kostė, Paulina}
+\@namedef{vd@03-12}{Darmantė, Galvirdas, Teofanas, Goštautas, Žostautė}
+\@namedef{vd@03-13}{Kristina, Liutauras, Vaidilė, Liutaurė, Paulina, Teodora, Varbutas}
+\@namedef{vd@03-14}{Darmantas, Karigailė, Matilda, Darmantė, Lygimantas, Lygimantė}
+\@namedef{vd@03-15}{Klemensas, Lionginas, Lukrecija, Raigardas, Tautas, Tautginė, Tautgintė}
+\@namedef{vd@03-16}{Henrika, Norvilė, Vaidotas, Julijonas, Norvaldė, Vaidota, Aistė, Norvilas}
+\@namedef{vd@03-17}{Gendvilas, Gentvila, Gerda, Gertrūda, Patrikas, Varūna, Vita, Patricija, Patricijus}
+\@namedef{vd@03-18}{Anzelmas, Eimutė, Eimutis, Sibilė, Kirilas, Einora}
+\@namedef{vd@03-19}{Juozapas, Juozas, Vilė, Vilys, Juozapota, Juzė}
+\@namedef{vd@03-20}{Filomenas, Irma, Irmantas, Irmgarda, Tautvilė, Žygimantas, Irmantė, Irmina, Joakimas}
+\@namedef{vd@03-21}{Benediktas, Lingailė, Nortautas, Reda, Benedikta, Mikalojus, Redas}
+\@namedef{vd@03-22}{Benvenutas, Gedgaudas, Gedgaudė, Kotryna, Vydūnas}
+\@namedef{vd@03-23}{Akvilė, Alfonsas, Ūla, Vismantė, Galgintas, Jovita, Oktavija, Tarvydas}
+\@namedef{vd@03-24}{Daumantas, Donardas, Gabrielius, Ganvilė, Daumantė, Liucija}
+\@namedef{vd@03-25}{Normantas, Normantė, Merkys, Normilė}
+\@namedef{vd@03-26}{Arbutas, Emanuelis, Liudgaras, Teklė, Vydmantė, Emanuelė, Feliksas, Laimis, Ema, Josvainė, Josvilas}
+\@namedef{vd@03-27}{Alkmenas, Lidija, Rupertas, Rūta, Nikodemas, Aleksandrija, Fortūnatas, Gabrielius, Ginvilas, Skirmantė}
+\@namedef{vd@03-28}{Girmantė, Odeta, Rimkantas, Sikstas, Filemonas, Siksta}
+\@namedef{vd@03-29}{Almantė, Bertoldas, Manvydas, Helmutas, Narcizas}
+\@namedef{vd@03-30}{Anelė, Ferdinandas, Gvidonas, Meda, Virmantas, Aja, Gvidas, Nelė}
+\@namedef{vd@03-31}{Benjaminas, Gina, Ginas, Kornelija, Ginius, Ginutis}
+\@namedef{vd@04-01}{Dainora, Hugonas, Rimgaudas, Teodoras, Teodora, Ringailė, Ringaudas}
+\@namedef{vd@04-02}{Elona, Jostautas, Jostautė, Pranciškus, Pranas, Minalgas}
+\@namedef{vd@04-03}{Kristijonas, Ričardas, Rimtautė, Vytenis, Irena, Rikardas, Vytenė}
+\@namedef{vd@04-04}{Algaudas, Ambraziejus, Eglė, Izidorius, Dzidas, Izidora}
+\@namedef{vd@04-05}{Irena, Rimvydas, Zenius, Zenonas, Žygintė, Krescencija, Samanta, Vincentas, Balandis, Ira}
+\@namedef{vd@04-06}{Celestinas, Dagnė, Daugirutis, Žintautė, Gerardas, Dangerūta, Izolda}
+\@namedef{vd@04-07}{Donata, Hermanas, Minvydas, Kantautė, Hermis, Saurimė}
+\@namedef{vd@04-08}{Alma, Girtautas, Julija, Skirgailė, Valteris, Dionizas, Girtautė}
+\@namedef{vd@04-09}{Aurimas, Dalia, Gitana, Kleopas, Paladijus, Dalė, Dalius, Gitanas, Maja, Milena}
+\@namedef{vd@04-10}{Agna, Apolonijus, Margarita, Mintautas, Apolonija, Hilda, Polė, Polina}
+\@namedef{vd@04-11}{Daugailė, Leonas, Vykintas, Arielė, Arielis, Arielius, Eigmantas, Stanislovas, Eigminas}
+\@namedef{vd@04-12}{Damijonas, Galmantas, Julius, Jūratė, Galkantas, Galkantė, Julijus, Zenonas}
+\@namedef{vd@04-13}{Ida, Mingaudas, Algaudė, Idalija, Liaugaudas, Martynas, Liaugintė}
+\@namedef{vd@04-14}{Justinas, Vaišvydė, Valerijonas, Visvaldas, Liuda, Liudvika, Luiza, Valerijus, Visvaldė}
+\@namedef{vd@04-15}{Gema, Liudvina, Modestas, Vaidotė, Vilnius, Anastazijus, Josmina, Josminas}
+\@namedef{vd@04-16}{Algedė, Giedrius, Kalikstas, Ūdrys, Benediktas}
+\@namedef{vd@04-17}{Anicetas, Dravenis, Robertas, Skaidra, Aniceta, Heraklis, Skaidrė, Skaidrys}
+\@namedef{vd@04-18}{Apolonijus, Eitvilas, Girmantė, Undinė, Kaributas, Žara}
+\@namedef{vd@04-19}{Aistė, Eirimas, Laisvūnas, Leontina, Laisvūnė, Leonas, Simonas, Nogailė, Putrimas}
+\@namedef{vd@04-20}{Agnė, Eisvydė, Gostautas, Marcijonas, Agnetė, Traidenis}
+\@namedef{vd@04-21}{Amalija, Anzelmas, Milgedas, Skalvė, Anzelma, Arijus, Konradas, Skalvis}
+\@namedef{vd@04-22}{Kajus, Leonas, Leonidas, Norvaidė, Vadimas, Visgailas, Visgaudė, Visgirdas}
+\@namedef{vd@04-23}{Adalbertas, Daugaudas, Jurga, Jurgis, Vygailė, Jurgita, Juras}
+\@namedef{vd@04-24}{Ervina, Fidelis, Gražvyda, Kantrimas, Viltrūda}
+\@namedef{vd@04-25}{Morkus, Tolmantas, Žadmantė, Žadmantas, Žavinta, Arėjus}
+\@namedef{vd@04-26}{Dargailė, Gailenis, Klaudijus, Vilūnė, Klaudija}
+\@namedef{vd@04-27}{Anastazas, Aušra, Edilija, Gotautas, Zita, Žydrė, Aušrė, Aušrinė}
+\@namedef{vd@04-28}{Rimgailė, Valerija, Vitalius, Vygantas, Prudencijus, Valė, Vygandė}
+\@namedef{vd@04-29}{Augustinas, Indrė, Rita, Tarmantas, Geidutė, Kotryna}
+\@namedef{vd@04-30}{Marijonas, Sofija, Venta, Virbutas, Pijus, Skaudvilas, Vaišmantė}
+\@namedef{vd@05-01}{Anelė, Vydmantė, Zigmantas, Zigmas, Žilvinas, Juozapas, Ridmantas, Vidmantė}
+\@namedef{vd@05-02}{Atanazas, Eidmantas, Meilė, Meilutė, Sigizmundas}
+\@namedef{vd@05-03}{Arvystas, Juvenalis, Kantvydė, Aleksandras, Jokūbas, Pilypas, Dovydas}
+\@namedef{vd@05-04}{Dargailas, Florijonas, Mintautė, Monika, Vitalija, Antanina}
+\@namedef{vd@05-05}{Angelas, Anielius, Barvydas, Neris, Pijus, Irena, Mykolas, Barutė, Sigita}
+\@namedef{vd@05-06}{Benedikta, Eidmantė, Judita, Liucijus, Minvydas, Benė, Benis}
+\@namedef{vd@05-07}{Butautas, Danutė, Domicelė, Domicijonas, Rimutė, Stanislovas, Dana}
+\@namedef{vd@05-08}{Džiugas, Mykolas, Stasys, Audrė, Stanislovas, Viktoras, Stanislova, Stasė}
+\@namedef{vd@05-09}{Austėja, Edita, Grigalius, Mingailas, Austė, Beatas, Austinėja}
+\@namedef{vd@05-10}{Putinas, Sangailė, Viktorina, Antoninas}
+\@namedef{vd@05-11}{Mamertas, Miglė, Pilypas, Skirgaudas, Dileta, Vaitnoras, Vaitnorė}
+\@namedef{vd@05-12}{Achilas, Nerėjas, Nerijus, Vaidutis, Vilgailė, Nerys}
+\@namedef{vd@05-13}{Alvydė, Tautmilas, Milda, Ofelija, Tautminas, Tautminė}
+\@namedef{vd@05-14}{Bonifacas, Gintaras, Gintarė, Motiejus, Vilda, Livita}
+\@namedef{vd@05-15}{Algedas, Izidorius, Jaunutė, Sofija, Zofija}
+\@namedef{vd@05-16}{Bitė, Ubaldas, Vaidmantas, Andriejus, Andrius, Celestinas, Gilvinas, Taura}
+\@namedef{vd@05-17}{Bazilė, Gailė, Paskalis, Virkantas}
+\@namedef{vd@05-18}{Erdvilas, Erikas, Julita, Rytė, Venancijus}
+\@namedef{vd@05-19}{Celestinas, Gilvinas, Tauras}
+\@namedef{vd@05-20}{Akvilas, Alfreda, Eidvilas, Vygintė, Bernardinas, Eidvilė}
+\@namedef{vd@05-21}{Teobaldas, Vaidevutis, Valentas, Vydmina, Aldas, Vaidivutis}
+\@namedef{vd@05-22}{Aldona, Eimantas, Elena, Julė, Julija, Rita, Aldas}
+\@namedef{vd@05-23}{Gertautas, Ivona, Tautvydė, Žydrūnas, Žydrūnė}
+\@namedef{vd@05-24}{Gerardas, Gina, Vilmantas, Žana, Žaneta, Joana, Vincentas}
+\@namedef{vd@05-25}{Almantas, Bedas, Danutė, Urbonas, Evelina, Magdalena, Alvyda}
+\@namedef{vd@05-26}{Algimantas, Eduardas, Milvydė, Pilypas, Vilhelmina}
+\@namedef{vd@05-27}{Brunonas, Genadijus, Leonora, Virgaudas, Žymantė, Augustinas}
+\@namedef{vd@05-28}{Augustinas, Jogirdas, Rima, Justas}
+\@namedef{vd@05-29}{Algedas, Erdvilė, Magdalena, Magdė, Teodozija}
+\@namedef{vd@05-30}{Ferdinandas, Joana, Vyliaudas, Žana, Fernandas, Jomilė, Žaneta}
+\@namedef{vd@05-31}{Angelė, Gintautas, Petronėlė, Rimvilė, Nojus, Petrė}
+\@namedef{vd@06-01}{Galindė, Jogaila, Juvencijus, Konradas, Justinas}
+\@namedef{vd@06-02}{Auksė, Ąžuolas, Erazmas, Eugenijus, Marcelinas}
+\@namedef{vd@06-03}{Dovilė, Klotilda, Tautkantas, Karolis}
+\@namedef{vd@06-04}{Dausprungas, Deimena, Kornelijus, Pranciškus, Vincenta, Vincė, Vincentas}
+\@namedef{vd@06-05}{Kantautas, Kantvydė, Marcė, Kantalgas, Kantalgė, Kantas, Kantautė, Vinfridas, Bonfacas, Elvyra, Kantenis, Kantė, Namkantas, Namkantė, Namkinta, Namkintas, Namkintė}
+\@namedef{vd@06-06}{Bogumilas, Mėta, Norbertas, Paulina, Tauras, Klaudijus, Smiltė}
+\@namedef{vd@06-07}{Lukrecija, Radvydė, Ratautas, Roberta, Robertas, Lukrecijus, Svajūnas, Svajūnė}
+\@namedef{vd@06-08}{Eigintė, Medardas, Merūnas, Edgaras}
+\@namedef{vd@06-09}{Felicijonas, Felicijus, Gintas, Gintė, Vitalija, Efremas}
+\@namedef{vd@06-10}{Galindas, Liutgarda, Margarita, Pelagija, Vingailė, Diana, Pelagijus}
+\@namedef{vd@06-11}{Aluona, Flora, Tvirmantas, Barnarbas}
+\@namedef{vd@06-12}{Anupras, Dovė, Kristė, Kristijonas, Kristis, Ramūnas, Vilma, Krisčius, Kristijona, Kristina, Kristinas, Mangirdas, Ramūnė}
+\@namedef{vd@06-13}{Akvilina, Antanas, Kunotas, Skalvė, Antanina, Nina}
+\@namedef{vd@06-14}{Almina, Digna, Labvardas, Bazilijus, Rufinas, Valerijus, Kristina, Liutauras, Paulina, Teodora, Vaidilė}
+\@namedef{vd@06-15}{Bargailė, Krescencija, Tanvilas, Vitas, Aelita, Jolanta}
+\@namedef{vd@06-16}{Benas, Julita, Jūra, Tolminas, Bena, Benadas, Benė, Tolmina, Aurimas, Jūratė, Jūris, Jūrius, Tolminė}
+\@namedef{vd@06-17}{Adolfas, Daugantas, Laura, Vilmantė, Adolfa, Adolfina, Adolis, Dauganta, Grigalius, Rimvydas}
+\@namedef{vd@06-18}{Arnulfas, Ginbutas, Marina, Vaiva, Marcelinas, Morkus, Erdmantas, Erdmantė, Erdmas, Erdmė, Erdmilas, Erdmilė, Erikas, Julita, Rytė, Rytis, Venancijus, Venantas}
+\@namedef{vd@06-19}{Deodatas, Dovilas, Ramunė, Gervazas, Julijona, Protazas, Protazijus, Romas, Romualdas, Svaigeda, Svaigedas, Dovilė, Gaudvilas, Romualda, Svaigedė}
+\@namedef{vd@06-20}{Florentina, Nandas, Silverijus, Žadvainas, Žintautė, Nautara, Silverija, Nautaras, Nautarė, Nauvyda, Nauvydas, Nauvydė, Žadvainė}
+\@namedef{vd@06-21}{Alicija, Aloyzas, Galminas, Vasarė, Aloyza, Galmina, Galminė, Iliuminata, Irtuona}
+\@namedef{vd@06-22}{Inocentas, Kaributas, Laima, Paulinas, Eigauda, Eigaudas, Eigaudė, Tomas, Eigeda, Eigedas, Eigė, Kentautas, Kentautė, Laimutė, Paulina}
+\@namedef{vd@06-23}{Agripina, Arvydas, Ligita, Vaida, Vaidas, Vanda, Zenonas, Arvyda, Ligitas, Rūtilė, Arvydė, Arvys, Vaidauga, Vaidaugas, Vaidenė, Vaidenis, Vandalinas, Vandalius, Žydrius}
+\@namedef{vd@06-24}{Eiviltas, Janina, Jonas, Ansas, Eivilitas, Eivilitė, Janė, Jonaudas, Jonaudė, Jonė, Jonis, Žana, Žanas, Žaneta}
+\@namedef{vd@06-25}{Baniutė, Geistautas, Geistautė, Geisvydas, Vilhelmas, Epika, Geismantas, Geismantė, Geistara, Geisvyda, Vilius, Geistaras, Geisvina, Geisvinas, Girvydas, Prosperas, Vilhelma, Vilhelmina}
+\@namedef{vd@06-26}{Jaunius, Jaunutis, Viltautė, Virgilijus, Jaunė, Jaunys, Jaunutė, Mingauda, Paulius, Povilas, Mingaudas, Ramunė, Viltautas}
+\@namedef{vd@06-27}{Ema, Gediminas, Norgailė, Vladas, Vladislovas, Gediminė, Kirilas, Ladas, Vlada, Ladys, Vladislova, Vladys}
+\@namedef{vd@06-28}{Gaudrė, Irenėjus, Tulgedas, Serena, Serenas, Irenijas, Leonas, Šarūnas, Tolgeda, Tulgirda, Tulgirdas, Tulgirdė, Tulys}
+\@namedef{vd@06-29}{Benita, Gedrimė, Mantigirdas, Petras, Povilas, Benitas, Paulius, Benius, Giedrimė, Manta, Paulė, Petrė, Svirkanta, Svirkantas, Svirkantė, Svirmantas, Svirmantė}
+\@namedef{vd@06-30}{Adelė, Emilija, Liucina, Tautginas, Novilė, Otas, Otonas, Emilis}
+\@namedef{vd@07-01}{Julijus, Julius, Liepa, Tautrimas, Julė, Julijona, Julijonas, Regina}
+\@namedef{vd@07-02}{Gantautė, Jotvingas, Marijonas, Martinijonas, Martys, Jotvingė, Jotvingis, Marijona, Napoleonas}
+\@namedef{vd@07-03}{Anatolijus, Liaudmina, Tomas, Vaidilas, Heliodoras, Leonas, Liaudbaras, Liaudmantas, Liaudminas, Liaudminė, Rytė, Rytis, Vaidilė}
+\@namedef{vd@07-04}{Berta, Gedgailė, Malvina, Skalvis, Teodoras, Elžbieta, Ulrikas}
+\@namedef{vd@07-05}{Butginas, Filomena, Karolina, Antanas, Mantmilė}
+\@namedef{vd@07-06}{Domė, Dominyka, Ginvilė, Nerilė, Nervilas, Nervydas, Marija, Mindaugas, Nerilis, Nervilė}
+\@namedef{vd@07-07}{Astijus, Estera, Sangailas, Vilgailė, Elita, Sangaudas, Aistė, Almantė}
+\@namedef{vd@07-08}{Arnoldas, Elzė, Elžbieta, Vaitautas, Virga, Virginija, Arentas, Arnas, Valmantė}
+\@namedef{vd@07-09}{Algirdas, Algirdė, Leonardas, Marcelina, Veronika, Marcė, Vera}
+\@namedef{vd@07-10}{Amalija, Eirimė, Gilvainas, Prudencija, Rufina, Amelija, Gilvainė, Melė, Lija, Neikantas, Neikantė, Neimantas, Neimantė, Sigutė}
+\@namedef{vd@07-11}{Kipras, Pijus, Vilmantas, Benediktas, Kiprijonas, Šarūnas}
+\@namedef{vd@07-12}{Izabelė, Margiris, Sigitas, Vyliaudė, Bonifacas, Brunonas, Sigisbertas}
+\@namedef{vd@07-13}{Anakletas, Anys, Arvilas, Arvilė, Eugenijus, Henrikas, Meinardas, Rida, Ridas, Ridija, Ridijus, Ryda, Rydas, Šarūnas}
+\@namedef{vd@07-14}{Eigilė, Kamilas, Libertas, Vydas}
+\@namedef{vd@07-15}{Bonaventūras, Gerimantė, Henrikas, Mantas, Rozalija, Rožė, Herkus, Enrikas, Henrieta}
+\@namedef{vd@07-16}{Danguolė, Faustas, Marija, Vaigaudas}
+\@namedef{vd@07-17}{Aleksas, Darius, Girėnas, Vaiga, Darutis, Magdalena, Narimantas}
+\@namedef{vd@07-18}{Eimantė, Ervinas, Fridrikas, Kamilis, Tautvilas, Arentas, Arnas, Arnoldas}
+\@namedef{vd@07-19}{Aurėja, Galigantas, Mantigailė, Vincentas, Auksė, Vincas}
+\@namedef{vd@07-20}{Alvyda, Alvydas, Česlovas, Elijas, Jeronimas, Vismantė, Aurelijus}
+\@namedef{vd@07-21}{Danielius, Lionginas, Rimvydas, Rimvydė, Laurynas}
+\@namedef{vd@07-22}{Dalius, Magdalena, Mantilė}
+\@namedef{vd@07-23}{Apolinaras, Brigita, Gilmina, Romula, Tarvilas, Roma, Saida, Saidas}
+\@namedef{vd@07-24}{Dargvilas, Dargvilė, Kristina, Kristupas, Kristoforas, Kunigunda, Živilė}
+\@namedef{vd@07-25}{Jokūbas, Kargaudas, Kristoforas, Kristupas, Aušrinė, Tėja}
+\@namedef{vd@07-26}{Daugintas, Eigirdė, Joakimas, Ona, Ana, Aneta, Jokimas, Eigis, Milė}
+\@namedef{vd@07-27}{Natalija, Panteleonas, Sergijus, Svalia, Žintautas, Nazaras, Subartas, Sugauda, Danguolė, Sugaudas, Sugaudė, Suginta, Sugintas, Žintautė}
+\@namedef{vd@07-28}{Ada, Augmina, Inocentas, Nazaras, Nazarijus, Vytaras, Vytas}
+\@namedef{vd@07-29}{Beatričė, Mantvydas, Mantvydė, Morta, Faustinas, Feliksas, Laimis, Simplicijus}
+\@namedef{vd@07-30}{Abdonas, Donatilė, Nortautas, Radvilė}
+\@namedef{vd@07-31}{Elena, Ignacas, Ignotas, Sanginas, Vykintė}
+\@namedef{vd@08-01}{Almeda, Bartautas, Bartautė, Alfonsas}
+\@namedef{vd@08-02}{Alfonsas, Euzebijus, Guoda, Gustavas, Tautvilas, Steponas}
+\@namedef{vd@08-03}{Augustė, Mangirdas, Lengvinė, Lidija, Steponas, Galimantas}
+\@namedef{vd@08-04}{Dominykas, Gerimantas, Milgedė, Domantas, Irta}
+\@namedef{vd@08-05}{Mintarė, Nona, Osvaldas, Rimtas, Vilija, Paris, Felicismas}
+\@namedef{vd@08-06}{Bylotas, Daiva, Sikstas, Karolina}
+\@namedef{vd@08-07}{Drąsutis, Jogilė, Kajetonas, Klaudija, Donatas, Jogailė, Sikstas}
+\@namedef{vd@08-08}{Daina, Elidijus, Gustavas, Tulgirdas, Dominykas}
+\@namedef{vd@08-09}{Mintaras, Rolanda, Rolandas, Romanas, Tarvilė, Rolana, Romas, Jorūnas, Virginija}
+\@namedef{vd@08-10}{Asterija, Astra, Laima, Laurynas, Aistė, Aurimas, Narimantas, Normantas}
+\@namedef{vd@08-11}{Ligija, Visalgas, Visvilė, Zuzana, Filomena, Klara, Severas, Butenis, Visgaldas}
+\@namedef{vd@08-12}{Klara, Laimona, Laimonas, Radegunda, Radė, Laima, Aiškutė}
+\@namedef{vd@08-13}{Diana, Gilvilė, Ipolitas, Kasijonas, Naglis, Poncijonas}
+\@namedef{vd@08-14}{Euzebijus, Grintautas, Guostė, Maksimilijonas}
+\@namedef{vd@08-15}{Napalys, Napoleonas, Rugilė, Sigita, Visvilas, Vydenė, Visvydas}
+\@namedef{vd@08-16}{Alvita, Butvydas, Jokimas, Rokas, Steponas}
+\@namedef{vd@08-17}{Hiacintas, Jacintas, Jackus, Mažvilė, Saulenis, Laisva, Laisvydas, Sigutė}
+\@namedef{vd@08-18}{Gendvilė, Ilona, Mantautas, Elena}
+\@namedef{vd@08-19}{Argaudas, Balys, Boleslovas, Tolvina, Emilija}
+\@namedef{vd@08-20}{Bernardas, Neringa, Tolvinas, Beržas, Nemunas, Renaldas, Samuelis}
+\@namedef{vd@08-21}{Gaudvydas, Joana, Kazimiera, Linda, Medeinė, Pijus}
+\@namedef{vd@08-22}{Ipolitas, Karijotas, Rimantė, Siga, Sigita, Zigfridas}
+\@namedef{vd@08-23}{Girmantas, Pilypas, Tautgailė, Rožė}
+\@namedef{vd@08-24}{Baltramiejus, Rasuolė, Viešvilas, Alicija, Baltrus, Michalina, Mykolė}
+\@namedef{vd@08-25}{Liucilė, Liudas, Liudvikas, Mangailas, Juozapas, Mangailė, Patricija}
+\@namedef{vd@08-26}{Aleksandras, Algintė, Gailutis, Zefirinas, Gailius, Kazimieras, Vilandas}
+\@namedef{vd@08-27}{Aušrinė, Cezarijus, Tolvydas, Geidė, Monika, Tolvyda}
+\@namedef{vd@08-28}{Augustina, Steigvilė, Tarvilas}
+\@namedef{vd@08-29}{Barvydas, Beatričė, Gaudvydė, Sabina, Adolfas, Nirmeda, Svaigaudas}
+\@namedef{vd@08-30}{Adauktas, Augūna, Gaudencija, Joris, Kintenis, Feliksas, Laimis, Rosita, Rozita, Vesta}
+\@namedef{vd@08-31}{Raimondas, Raimunda, Raimundas, Vilmantas, Vilmantė, Izabelė}
+\@namedef{vd@09-01}{Egidijus, Gytautas, Gytis, Verena, Burvilė}
+\@namedef{vd@09-02}{Ingrida, Protenis, Steponas, Vilgaudė, Vilgaudas, Arijus, Jauvydas}
+\@namedef{vd@09-03}{Berta, Bronislava, Bronislovas, Mirga, Sirtautas, Bronislova, Grigalius}
+\@namedef{vd@09-04}{Germantė, Germina, Girstautas, Rozalija, Rožė, Ida}
+\@namedef{vd@09-05}{Dingailė, Erdenis, Justina, Stanislava, Stasė, Laurynas}
+\@namedef{vd@09-06}{Beata, Faustas, Tautenė, Vaištautas}
+\@namedef{vd@09-07}{Bartas, Bartė, Klodas, Klodoaldas, Palmyra, Pulcherija, Regina, Falmira, Palmira}
+\@namedef{vd@09-08}{Adrijonas, Daumantė, Klementina, Liaugaudas, Marija, Adriana, Marė}
+\@namedef{vd@09-09}{Argintas, Ramutė, Serapina, Sergijus, Sonata, Arginta, Pobiltas, Darius, Sergejus}
+\@namedef{vd@09-10}{Konstancija, Mikalojus, Tautgirdas, Dionyzas, Girmintė, Kostė, Salvijus}
+\@namedef{vd@09-11}{Augantas, Gytautė, Gytė, Helga, Hiacintas, Jacintas, Jackus}
+\@namedef{vd@09-12}{Gvidas, Marija, Tolvaldas, Vaidmantė, Ovidijus}
+\@namedef{vd@09-13}{Barmantas, Barvydė}
+\@namedef{vd@09-14}{Eisvina, Eisvinas, Krescencijus, Sanija, Sanita, Santa, Krescencija}
+\@namedef{vd@09-15}{Nikodemas, Vismantas, Eugenija, Rimgailė, Rolandas}
+\@namedef{vd@09-16}{Edita, Eufemija, Jogintė, Kamilė, Liudmila, Rimgaudas, Kipras, Kiprijonas, Kornelijus}
+\@namedef{vd@09-17}{Pranas, Pranciškus, Sintautas, Sintautė, Robertas}
+\@namedef{vd@09-18}{Galmantė, Mingailas, Stefa, Stefanija, Elita, Juozapas, Stanislovas}
+\@namedef{vd@09-19}{Girvinas, Vilė, Vilhelmina, Vytė, Arnulfas, Januarijus}
+\@namedef{vd@09-20}{Eustachijus, Fausta, Tautgirdė, Vainora, Kolumba, Vainoras, Matas, Vaišgirdas, Vaižgantas}
+\@namedef{vd@09-21}{Mantvilas, Matas, Viskintė}
+\@namedef{vd@09-22}{Mauricijus, Tarvinas, Tomas, Virmantė, Eigantė, Tamošius}
+\@namedef{vd@09-23}{Galintas, Galintė, Lina, Linas, Teklė, Linė}
+\@namedef{vd@09-24}{Gedvinas, Gedvinė, Gerardas}
+\@namedef{vd@09-25}{Aurelija, Kleopas, Ramvydė, Vaigintas, Vladislovas}
+\@namedef{vd@09-26}{Damijonas, Gražina, Justė, Justina, Kipras, Vydenis}
+\@namedef{vd@09-27}{Adalbertas, Daugilė, Kovaldas, Damijonas, Vincentas}
+\@namedef{vd@09-28}{Lana, Svetlana, Tautvydas, Vacys, Vaclovas, Vientautė, Saliamonas}
+\@namedef{vd@09-29}{Kęsgailas, Kęsgailė, Michalina, Mykolas, Rapolas, Gabrielius, Mykolė}
+\@namedef{vd@09-30}{Jeronimas, Sofija, Žymantas, Bytautė, Zofija}
+\@namedef{vd@10-01}{Benigna, Mantas, Mintė, Remigijus, Arielė, Arielis, Arielius, Emanuelis, Teresė}
+\@namedef{vd@10-02}{Eidvilas, Getautė, Modestas, Gervilė, Gervydas, Geržadas}
+\@namedef{vd@10-03}{Alanta, Evaldas, Milgintas, Teresė, Alanas, Kristina, Valda}
+\@namedef{vd@10-04}{Eivydė, Mąstautas, Pranciškus, Edvinas, Eivė, Eivydas, Pranas, Auksuolė}
+\@namedef{vd@10-05}{Donata, Galė, Gilda, Palemonas, Edvinas, Placidas}
+\@namedef{vd@10-06}{Brunonas, Budvydas, Vytenė, Renatas, Eismantas, Renė}
+\@namedef{vd@10-07}{Butrimas, Eivina, Justina, Morkus, Renatas}
+\@namedef{vd@10-08}{Aina, Brigita, Daugas, Demetras, Gaivilė, Benedikta, Marcelis, Sergijus, Arminas, Demetrijus, Gaivenė, Gaivenis}
+\@namedef{vd@10-09}{Dionyzas, Gedėtas, Virgailė, Gedimtas, Liudas, Liudvikas, Virbutas}
+\@namedef{vd@10-10}{Butautė, Danielius, Gilvydas, Danys, Pranciškus}
+\@namedef{vd@10-11}{Daugvydė, Germanas, Rimgaudas, Zina, Zinaida}
+\@namedef{vd@10-12}{Deimintė, Gantas, Rudolfas, Salvinas, Serapinas, Ralfas}
+\@namedef{vd@10-13}{Edgaras, Eduardas, Edvardas, Mintaras, Nortautė, Nortautas, Venancijus}
+\@namedef{vd@10-14}{Fortunata, Kalikstas, Mindaugas, Rimvydė, Vincentas, Burgailas, Burgailė}
+\@namedef{vd@10-15}{Domantė, Leonardas, Teresė, Galimintas}
+\@namedef{vd@10-16}{Ambraziejus, Dovaidas, Dovaidė, Dovaldė, Greta, Gutautas, Jadvyga, Aurelija, Galius, Gretė, Margarita}
+\@namedef{vd@10-17}{Gytė, Kintautas, Margarita, Marijonas, Ignacas, Ignotas}
+\@namedef{vd@10-18}{Kęsmina, Liubartas, Lukas, Vaiva}
+\@namedef{vd@10-19}{Akvilinas, Frida, Geisvilas, Izaokas, Kantrimė, Kleopatra, Laura, Paulius, Povilas}
+\@namedef{vd@10-20}{Adelė, Adelina, Gedas, Adelija, Deimina, Irena}
+\@namedef{vd@10-21}{Gilanda, Hiliaras, Raitvilas, Uršulė, Vilma}
+\@namedef{vd@10-22}{Aliodija, Mingedė, Severinas, Viltaras, Donatas, Malvina, Severas}
+\@namedef{vd@10-23}{Odilija, Ramvydė, Sanginas}
+\@namedef{vd@10-24}{Daugailas, Gilbertas, Rapolas, Švitrigailė, Antanas}
+\@namedef{vd@10-25}{Darija, Inga, Krizantas, Krizas, Švitrigaila, Vaigedė, Darijus, Ingeborga, Švitrė}
+\@namedef{vd@10-26}{Evaristas, Liaudginas, Mingintė, Vita, Liauda, Liudginas, Liaudys, Ramojus, Sabina, Tautmilė}
+\@namedef{vd@10-27}{Ramojus, Sabina, Tautmilė, Vincentas, Vincas}
+\@namedef{vd@10-28}{Gaudrimas, Judas, Tadas, Almantė, Simas, Simonas}
+\@namedef{vd@10-29}{Ermelinda, Gelgaudas, Narcizas, Tolvydė, Violeta, Žaimantas}
+\@namedef{vd@10-30}{Darata, Edmundas, Skirgaila, Skirvydė, Volfas, Volfgangas, Liucilė}
+\@namedef{vd@10-31}{Tanvilė, Alfonsas, Liucilė, Vygandas, Volfgangas}
+\@namedef{vd@11-01}{Andrius, Milvydė, Žygaudas, Milvydas}
+\@namedef{vd@11-02}{Gedartas, Valys, Valentinas, Gedvilė, Viskantas}
+\@namedef{vd@11-03}{Hubertas, Norvainė, Silvija, Vidmantė, Vidmantas}
+\@namedef{vd@11-04}{Agrikola, Eibartas, Karolis, Modesta, Vaidmina, Vitalijus, Vitalis}
+\@namedef{vd@11-05}{Audangas, Elžbieta, Florijonas, Gedvydė, Elzė}
+\@namedef{vd@11-06}{Ašmantas, Leonardas, Melanijus, Vygaudė}
+\@namedef{vd@11-07}{Ernestas, Gotautė, Karina, Sirtautas, Evelina}
+\@namedef{vd@11-08}{Domantė, Gotfridas, Severijonas, Severinas, Svirbutas, Viktorinas}
+\@namedef{vd@11-09}{Dargintas, Estela, Skirtautė, Teodoras, Aurelijus, Paulina, Dargis, Stela}
+\@namedef{vd@11-10}{Andrius, Leonas, Vaišviltas, Evelina, Dainius, Galvydė, Vaišvilas, Vaišvilė}
+\@namedef{vd@11-11}{Anastazija, Martynas, Milvydė, Nastė, Vygintas, Vygirtė}
+\@namedef{vd@11-12}{Juozapotas, Kristinas, Renata, Ašmantas, Kristina, Teodoras, Akvilė}
+\@namedef{vd@11-13}{Arkadijus, Eirimė, Norvydas}
+\@namedef{vd@11-14}{Emilis, Judita, Ramantas, Saulenė, Emilija, Gotfridas, Ramas}
+\@namedef{vd@11-15}{Albertas, Leopoldas, Vaidilas, Žadvydė}
+\@namedef{vd@11-16}{Edmundas, Gerdvilė, Gertrūda, Vaišvydas, Margarita}
+\@namedef{vd@11-17}{Getautas, Gilvilė, Viktorija, Dionyzas, Elžbieta, Grigalius, Salomėja, Benita}
+\@namedef{vd@11-18}{Ginvydas, Ginvydė, Otas, Otonas, Romanas, Giniotas, Salomėja, Vestas}
+\@namedef{vd@11-19}{Dainius, Matilda, Rimgaudė, Dainotas}
+\@namedef{vd@11-20}{Feliksas, Jovydas, Vaidvilė, Neringa}
+\@namedef{vd@11-21}{Alberta, Eibartė, Gomantas, Honorijus, Eibutas, Gomantė}
+\@namedef{vd@11-22}{Cecilija, Cilė, Dargintė, Steigintas, Suvainė}
+\@namedef{vd@11-23}{Adelė, Doviltas, Klemensas, Kolumbanas, Kolumbas, Liubartė, Felicita}
+\@namedef{vd@11-24}{Mantvinas, Žybartas, Gerardas}
+\@namedef{vd@11-25}{Germilė, Kotryna, Santautas, Jaukanta, Jaukantas, Jaukantė, Jaumantas, Jaumantė, Katarina, Katrė, Katryna, Kotrė, Santautė, Sanvyda, Sanvydas, Sanvydė, Trynė}
+\@namedef{vd@11-26}{Dobilas, Silvestras, Vygantė, Dobilė, Krizostomas, Leonardas, Vaigeta, Vygintė}
+\@namedef{vd@11-27}{Girvydė, Maksimas, Skomantas, Virgilijus, Maksas, Maksima, Skomantė, Virgas, Almanta, Almantas, Maksimilijonas, Skomina, Skominas, Vergilija, Vergilijus, Virgilija}
+\@namedef{vd@11-28}{Rimgaudas, Vakarė, Egmontas, Eidenė, Eidenis, Gintenė, Jokūbas, Rufas, Steponas, Gintenis, Gintilas, Gintilė, Rimgauda, Rimgaudė}
+\@namedef{vd@11-29}{Butvydė, Daujotas, Saturnas, Saturninas}
+\@namedef{vd@11-30}{Andriejus, Andrius, Dovainė, Saugirdas, Saugarda, Saugardas, Saugirdė, Andrė, Andrėja, Andrys, Saugardė, Saugina, Sauginas, Sauginė}
+\@namedef{vd@12-01}{Algmina, Butigeidas, Eligijus, Natalija, Aleksandras, Baltenė, Baltenis, Eligas, Balys, Melita, Nata, Natalė, Natalis, Natas, Natė}
+\@namedef{vd@12-02}{Aurelija, Milmantė, Paulina, Svirgailas, Aura, Aurė, Aurėja, Milkanta, Milkantas, Svirgailė, Svirganta, Svirgauda, Svirgaudas, Svirgaudė, Svirgeda, Svirgedas, Vėjūnas, Viviana}
+\@namedef{vd@12-03}{Audinga, Gailintas, Ksaveras, Atalija, Audingas, Ksavera, Ksaverija, Linvyda, Linvydas, Linvydė}
+\@namedef{vd@12-04}{Barbora, Liugailė, Osmundas, Vainotas, Airė, Barbė, Barė, Vainota, Bušė, Liutauras, Liutaurė, Nadruvė, Nadruvis, Vainotė}
+\@namedef{vd@12-05}{Eimintas, Gratas, Eimina, Eiminė, Eiminta, Eimilas, Eimilė, Eimintė, Geisvinė, Grata, Sabas, Svaigaudas}
+\@namedef{vd@12-06}{Bilmantas, Mikalojus, Norvydė, Bylenis, Bilmantė, Bilminas, Bilminė, Koleta, Mikas, Mikita}
+\@namedef{vd@12-07}{Ašmantas, Ašmantė, Laigeda, Laigedas, Laigedė, Leinartas, Leinartė, Leonarda, Leonardas, Lynartas, Lynartė, Melanijus, Vygaudė}
+\@namedef{vd@12-08}{Zenonas, Vaidgina, Gedimina, Gedminas, Guntildas, Zenė}
+\@namedef{vd@12-09}{Gedenė, Leokadija, Vakaris, Valerija, Bartmina, Bartminas, Pamela, Vakarė, Valmantas}
+\@namedef{vd@12-10}{Eidimtas, Ilma, Loreta, Eidas, Eidė, Eidginta, Eidgintas, Eidimtė, Eidinta, Eidintas, Lora, Rimas, Žydrė}
+\@namedef{vd@12-11}{Aistis, Dovydas, Aistė, Artūras, Damas, Damazas, Deividas, Tautvaldė, Lauksmė, Lauksmina, Lauksminas, Lauksminė, Lauksvyda, Lauksvydas}
+\@namedef{vd@12-12}{Dagmara, Gaiva, Gilmina, Gilminas, Vaingeda, Kirbutas, Kirkanta, Kirkantas, Vainė, Vaingedas, Vainius}
+\@namedef{vd@12-13}{Eiviltė, Kastautas, Kastytis, Liucija, Otilija, Kastautė, Kastė, Liucė, Lucė, Lucija}
+\@namedef{vd@12-14}{Alfredas, Kintvilė, Tarvainas, Alfreda, Augeda, Augedas, Kintvilas, Augenė, Augenis, Fredas, Kintibutas, Kintrimas, Kintrimė, Tarvainė}
+\@namedef{vd@12-15}{Gaudenė, Gaudenis, Justas, Kristijona, Kristijonas, Celsas, Čiovyda, Čiovydas, Gaudas, Gaudencija, Gaudė, Libartė, Libertas, Lygauda, Lygaudas}
+\@namedef{vd@12-16}{Albina, Algina, Alina, Audronė, Vygaudas, Adas}
+\@namedef{vd@12-17}{Drovydė, Jolanta, Mantgailas, Olimpija, Jokinta, Jokintas, Joleta, Jolė, Jolita, Lozorius, Olimpijus, Rachelė}
+\@namedef{vd@12-18}{Eivilė, Gracijonas, Eivilas, Eivina, Eivinas, Girdvainas, Girdvainė, Girvyda, Girvydas, Gracija, Gracius, Vykanta, Vykantas}
+\@namedef{vd@12-19}{Darijus, Gerdvilas, Rimantė, Lėja}
+\@namedef{vd@12-20}{Daugardas, Gražvilė, Teofilis, Abraomas, Abrys, Dominykas, Namvaldas, Namvaldė, Pastoras, Teofilė, Teofilija, Teofilius, Topilė, Topilius}
+\@namedef{vd@12-21}{Girenė, Tomas, Norgaudė, Abraomas, Daugardas, Gražvilė, Narnvaldas, Pastoras, Teofilė, Topilius}
+\@namedef{vd@12-22}{Gedvydas, Ksavera, Zenonas, Dovilė, Gedvyda, Ksaveras, Rimbertas, Gedvarda, Gedvardas, Gedvardė, Gedvė}
+\@namedef{vd@12-23}{Mina, Veliuona, Viktorija, Vilbutas, Viktė, Vilas, Vilbutė, Vilė, Vilys}
+\@namedef{vd@12-24}{Adomas, Ieva, Adas, Adelė, Gudmina, Gudminas, Gudvainas, Gudvainė, Gudvilas, Gudvilė, Gudvina, Gudvinas, Jieva}
+\@namedef{vd@12-25}{Eugenija, Genė, Gražvydas, Sanrimė, Anastazija, Gražinė, Gražinis, Gražys, Nastė, Aiškutė, Gražmantas, Gražvaldas, Gražvaldė, Gražvilas, Gražvilė, Gražvyda}
+\@namedef{vd@12-26}{Gaudilė, Gindvilė, Steponas, Gaudilas, Ginda, Gindas, Gindvilas, Relinda, Stepa, Stepanija, Stepas, Steponė}
+\@namedef{vd@12-27}{Dautartas, Fabijolė, Gedvinė, Dautarta, Dautartė, Eglė, Visalgas, Visalgė, Visbartas, Visbartė, Visdagrė, Visdargas}
+\@namedef{vd@12-28}{Ema, Ingeborga, Irvita, Kamilė, Kantvilas, Vaidilutė, Albutas, Albutė, Inga, Ivita, Algardas, Algardė, Jaugina, Jauginas, Vidas}
+\@namedef{vd@12-29}{Gaja, Gentvainas, Teofilė, Tomas}
+\@namedef{vd@12-30}{Dovydas, Gražvilas, Sabinas, Gedrimas, Gedrimė, Gedvaida, Gedvaidas, Sabina, Gedvainas, Gedvainė, Sabys, Vykintas}
+\@namedef{vd@12-31}{Melanija, Mingailė, Silvestras, Gedganta, Gedgantas, Gedgantė, Melanijus, Silva, Silvas, Silvestra, Silvija, Silvijus}
+\endinput

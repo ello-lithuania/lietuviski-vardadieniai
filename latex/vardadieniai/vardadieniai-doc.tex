@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[L7x]{fontenc}
+\usepackage{lmodern}
+\usepackage[lithuanian,english]{babel}
+\usepackage{vardadieniai}
+\usepackage[hidelinks]{hyperref}
+\title{The \textsf{vardadieniai} package\\[1ex]\large Lithuanian name days for \LaTeX}
+\author{Dovanos su vardu\\\url{https://dovanasuvardu.lt/}}
+\date{v1.0.0 -- 2026/12/12}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+In Lithuania, name days (\foreignlanguage{lithuanian}{\emph{vardadieniai}}) are celebrated much like birthdays.
+This package gives the names celebrated on any day of the year: 366 days including 29~February,
+3177 name--day pairs and 2381 different first names. Within a day, the names listed by
+every checked calendar come first, rarer (mostly Baltic) names follow. The data is the Lithuanian
+name day calendar at \url{https://dovanasuvardu.lt/vardadieniai/}.
+
+\section{Usage}
+\begin{verbatim}
+\usepackage[L7x]{fontenc}   % or T1
+\usepackage{vardadieniai}
+...
+\vardadieniai{3}{4}          % names on 4 March
+\vardadieniaisiandien         % names on the day of compilation
+\vardadieniaidiena{03-04}     % the same with a MM-DD key
+\end{verbatim}
+
+\noindent Examples:
+\begin{itemize}
+\item \verb|\vardadieniai{3}{4}|: \foreignlanguage{lithuanian}{\vardadieniai{3}{4}}
+\item \verb|\vardadieniai{12}{24}|: \foreignlanguage{lithuanian}{\vardadieniai{12}{24}}
+\item \verb|\vardadieniai{2}{29}|: \foreignlanguage{lithuanian}{\vardadieniai{2}{29}}
+\end{itemize}
+
+\noindent For a day without data (an invalid date) the commands expand to nothing.
+Names contain Lithuanian letters (\foreignlanguage{lithuanian}{ą, č, ę, ė, į, š, ų, ū, ž}), so use the
+\texttt{L7x} or \texttt{T1} font encoding with pdf\LaTeX, or any OpenType font with Lua\LaTeX\ or Xe\LaTeX.
+
+\section{Other formats}
+The same data is available as JSON and CSV and as libraries for Python, Rust, R, Prolog, Haxe,
+Clojure, C and Node-RED: \url{https://github.com/ello-lithuania/lietuviski-vardadieniai}. Name days by month, today's name days and name day
+greetings: \url{https://dovanasuvardu.lt/vardadieniai/}.
+
+\section{License}
+The code is released under the MIT license. The name day data is licensed under
+CC BY-SA 4.0 (\url{https://creativecommons.org/licenses/by-sa/4.0/}); source: Dovanos su vardu --
+Lietuvos vardadieni\k{u} kalendorius, \url{https://dovanasuvardu.lt/vardadieniai/}.
+\end{document}
