@@ -1,0 +1,30 @@
+{
+  "meta-version": 1,
+  "raku": "6.d",
+  "name": "Vardadieniai",
+  "description": "Lithuanian name days (vardadieniai): the names celebrated on any day of the year",
+  "version": "1.0.0",
+  "auth": "zef:dovanosuvardu",
+  "authors": [
+    "Dovanos su vardu"
+  ],
+  "license": "MIT",
+  "tags": [
+    "lithuania",
+    "lithuanian",
+    "name-days",
+    "calendar",
+    "names"
+  ],
+  "provides": {
+    "Vardadieniai": "lib/Vardadieniai.rakumod"
+  },
+  "depends": [],
+  "test-depends": [],
+  "resources": [],
+  "source-url": "https://github.com/ello-lithuania/lietuviski-vardadieniai.git",
+  "support": {
+    "source": "https://github.com/ello-lithuania/lietuviski-vardadieniai",
+    "bugtracker": "https://github.com/ello-lithuania/lietuviski-vardadieniai/issues"
+  }
+}

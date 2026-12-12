@@ -1,0 +1,7 @@
+use Test;
+use Vardadieniai;
+
+is calendar().elems, 366, '366 days';
+ok names-on(3, 4).elems > 0, 'names on 4 March';
+ok '03-04' (elem) days-for('Kazimieras'), 'Kazimieras on 03-04';
+done-testing;

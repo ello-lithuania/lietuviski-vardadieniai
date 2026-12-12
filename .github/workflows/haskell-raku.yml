@@ -1,0 +1,43 @@
+name: Haskell and Raku
+# Tests both ports; the Haskell job commits the Hackage upload tarball dist/vardadieniai-1.0.0.tar.gz.
+on:
+  push:
+    branches: [main]
+    paths: ["haskell/**", "raku/**", ".github/workflows/haskell-raku.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  haskell:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: haskell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: "9.6"
+          cabal-version: latest
+      - run: cabal update
+      - run: cabal check
+      - run: cabal build all && cabal test
+      - run: cabal sdist -o ../dist
+      - name: Commit the Hackage tarball
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/vardadieniai-1.0.0.tar.gz
+          git commit -m "Hackage tarball vardadieniai-1.0.0 [skip ci]" || exit 0
+          git pull --rebase && git push
+  raku:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: raku
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Raku/setup-raku@v1
+      - run: raku -Ilib -e 'use Vardadieniai; say names-on(3, 4); say days-for("Kazimieras")'
+      - run: prove6 -Ilib t || (zef install App::Prove6 && prove6 -Ilib t)
