@@ -1,8 +1,10 @@
 Package: vardadieniai
 Type: Package
 Title: Lithuanian Name Days
-Version: 1.2.0
-Authors@R: person("Dovanos su vardu", email = "labas@dovanasuvardu.lt", role = c("aut", "cre", "cph"))
+Version: 1.2.1
+Authors@R: c(
+    person("Justas", "Arbatauskis", email = "labas@dovanasuvardu.lt", role = c("aut", "cre")),
+    person("Dovanos su vardu", role = "cph"))
 Description: Lithuanian name day calendar ('vardadieniai'): the first names
     celebrated on every day of the year (366 days including 29 February,
     2381 names), lookups by date and by name. Data from

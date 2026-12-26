@@ -1,7 +1,7 @@
 \name{days_for}
 \alias{days_for}
 \title{Name days of a name}
-\usage{days_for("Kazimieras")}
+\usage{days_for(name)}
 \arguments{
 \item{name}{A first name in the nominative case.}
 }

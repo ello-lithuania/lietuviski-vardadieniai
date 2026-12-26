@@ -5,7 +5,7 @@
 name_days <- function() {
   if (is.null(.vd$data)) {
     f <- system.file("extdata", "vardadieniai.csv", package = "vardadieniai")
-    .vd$data <- read.csv(f, fileEncoding = "UTF-8", stringsAsFactors = FALSE,
+    .vd$data <- read.csv(f, encoding = "UTF-8", stringsAsFactors = FALSE,
                          colClasses = c("character", "integer", "integer", "character"))
   }
   .vd$data

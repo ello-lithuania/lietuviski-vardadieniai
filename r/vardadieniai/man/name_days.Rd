@@ -5,5 +5,5 @@
 \value{A data frame with columns data ("MM-DD"), menuo, diena and vardas.}
 \description{A data frame with one row per name and day. Data: \url{https://dovanasuvardu.lt/vardadieniai/}.}
 \examples{
-name_days()
+head(name_days())
 }
