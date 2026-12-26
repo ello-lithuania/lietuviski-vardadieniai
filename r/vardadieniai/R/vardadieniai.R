@@ -1,4 +1,5 @@
-# Lithuanian name days. Data: https://dovanasuvardu.lt/vardadieniai/ (CC BY-SA 4.0)
+# Lithuanian name days. Source of the names: Lithuanian Wikipedia, compiled by
+# https://dovanasuvardu.lt/vardadieniai/ (CC BY-SA 4.0)
 
 .vd <- new.env(parent = emptyenv())
 
