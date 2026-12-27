@@ -34,7 +34,7 @@ jobs:
           cd /root/v && rm -f *.tar.gz
           curl -sSfL https://slackware.uk/~urchlay/repos/sbo-maintainer-tools/snapshot/sbo-maintainer-tools-0.9.11.tar.gz -o /tmp/t.tar.gz
           mkdir /tmp/t && tar xf /tmp/t.tar.gz -C /tmp/t --strip-components=1 && cd /tmp/t && chmod +x sbolint sbopkglint
-          r=0; ./sbolint /root/v || r=1; echo "LINT-A $r"
+          r=0; cp -r /root/v /root/vardadieniai; tar -C /root -czf /root/vardadieniai.tar.gz vardadieniai; ./sbolint /root/vardadieniai || r=1; ./sbolint /root/vardadieniai.tar.gz || r=1; echo "LINT-A $r"
           ./sbopkglint /tmp/vardadieniai-*_SBo.tgz || r=1; echo "LINT-B $r"; cd /
           /sbin/removepkg vardadieniai
           ! command -v vardadieniai
