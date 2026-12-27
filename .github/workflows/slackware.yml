@@ -32,9 +32,12 @@ jobs:
           LC_ALL=C vardadieniai 12-24
           python3 -m unittest discover -s /tmp/SBo/vardadieniai-1.0.1/tests
           cd /root/v && rm -f *.tar.gz
-          curl -sL https://slackbuilds.org/slackbuilds/15.0/development/sbo-maintainer-tools/sbo-maintainer-tools.info -o /tmp/i && . /tmp/i
-          cd /tmp && (wget -q $DOWNLOAD && tar xf $(basename $DOWNLOAD) && cd sbo-maintainer-tools-*/ && ls && cp /tmp/vardadieniai-*_SBo.tgz . && chmod +x sbolint sbopkglint && ./sbolint /root/v; echo "sbolint $?"; ./sbopkglint /tmp/vardadieniai-*_SBo.tgz; echo "sbopkglint $?") || true
+          curl -sSfL https://slackware.uk/~urchlay/repos/sbo-maintainer-tools/snapshot/sbo-maintainer-tools-0.9.11.tar.gz -o /tmp/t.tar.gz
+          mkdir /tmp/t && tar xf /tmp/t.tar.gz -C /tmp/t --strip-components=1 && cd /tmp/t && chmod +x sbolint sbopkglint
+          r=0; ./sbolint /root/v || r=1; echo "LINT-A $r"
+          ./sbopkglint /tmp/vardadieniai-*_SBo.tgz || r=1; echo "LINT-B $r"; cd /
           /sbin/removepkg vardadieniai
           ! command -v vardadieniai
+          exit $r
           S
           docker run --rm -v "$PWD:/w" aclemons/slackware:15.0-full bash /w/run.sh
