@@ -16,7 +16,7 @@ Paieška pagal vardą, šiandienos ir rytdienos vardadieniai bei spausdinamas PD
 |---|---|---|
 | `vardadieniai.json` | `{"MM-DD": ["Vardas", ...]}` | 366 dienos (su 02-29) |
 | `vardadieniai.csv` | `data,vardai`, UTF-8, vardai atskirti `; ` | 366 eilutės |
-| `vardai.json` | `{"Vardas": ["MM-DD", ...]}` | 2 381 skirtingas vardas |
+| `vardai.json` | `{"Vardas": ["MM-DD", ...]}` | 2 379 skirtingi vardai |
 
 Vardai rašomi vardininku. Tas pats vardas gali būti keliose dienose (keli šventieji / kalendorių tradicijos).
 

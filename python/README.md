@@ -8,7 +8,7 @@ Pure Python >= 3.9, data bundled as JSON.
 ## Install
 
 ```
-pip install vardadieniai
+pip install https://github.com/ello-lithuania/lietuviski-vardadieniai/releases/download/python-v1.0.1/vardadieniai-1.0.1.tar.gz
 ```
 
 ## Python API
