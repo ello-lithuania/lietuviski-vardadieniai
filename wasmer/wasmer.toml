@@ -1,0 +1,25 @@
+[package]
+name = "ello-lithuania/vardadieniai"
+version = "1.0.1"
+description = "Lithuanian name days: look up a date, a name or a month"
+license = "MIT AND CC-BY-SA-4.0"
+license-file = "LICENSE"
+readme = "README.md"
+repository = "https://github.com/ello-lithuania/lietuviski-vardadieniai"
+homepage = "https://dovanasuvardu.lt/vardadieniai/"
+entrypoint = "vardadieniai"
+
+[dependencies]
+"python/python" = "3"
+
+[fs]
+"/app" = "app"
+
+[[command]]
+name = "vardadieniai"
+module = "python/python:python"
+runner = "https://webc.org/runner/wasi"
+
+[command.annotations.wasi]
+main-args = ["-m", "vardadieniai"]
+env = ["PYTHONPATH=/app"]
